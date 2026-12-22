@@ -1,1 +1,272 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL LOOT</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --bg:#10101c;
+  --panel:#1b1b2b;
+  --purple:#a879ff;
+  --pink:#ff72c6;
+  --text:#f4efff;
+  --muted:#9893ae;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Nunito',sans-serif;
+  background-image:radial-gradient(#29203e 1px,transparent 1px);
+  background-size:18px 18px;
+}
+header{
+  padding:22px 18px;border-bottom:2px solid #302943;
+  display:flex;justify-content:space-between;align-items:center;
+  background:#141321;
+}
+.logo{font-family:'Press Start 2P';font-size:15px;color:var(--purple)}
+.logo span{color:var(--pink)}
+.level{font-size:12px;color:#c9b9ff;font-weight:900}
+main{max-width:850px;margin:auto;padding:22px 16px}
+.welcome{
+  background:linear-gradient(135deg,#352052,#1d1b37);
+  border:2px solid #704b9d;border-radius:16px;padding:24px 20px;
+  box-shadow:0 8px 0 #0b0a13;margin-bottom:22px;
+}
+h1{font-size:24px;margin:0 0 10px}
+.welcome p{color:#d0c3e9;line-height:1.5;margin:0}
+.pixel{font-family:'Press Start 2P';font-size:10px;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.stat{
+  background:var(--panel);border:1px solid #39334e;border-radius:12px;
+  padding:15px 8px;text-align:center;
+}
+.stat strong{display:block;color:var(--pink);font-size:23px}
+.stat small{color:var(--muted);font-size:11px;font-weight:800}
+.section-title{font-size:17px;font-weight:900;margin:25px 0 14px}
+.card{
+  background:linear-gradient(145deg,#29213e,#171827);
+  border:2px solid #b78aff;border-radius:15px;padding:15px;
+  max-width:330px;margin:0 auto 20px;
+  box-shadow:0 7px 0 #090812;
+}
+.card-top{display:flex;justify-content:space-between;font-size:11px;font-weight:900}
+.rarity{color:#ffd878}
+.art{
+  margin:14px 0;background:#111322;border:2px dashed #51466d;
+  height:190px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;
+}
+.art img{width:100%;height:100%;object-fit:contain}
+.placeholder{font-size:60px}
+.card h3{margin:8px 0;font-size:19px}
+.card p{color:#bcb4d0;font-size:12px}
+.attributes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.attribute{background:#171426;padding:9px 4px;border-radius:7px;text-align:center}
+.attribute b{display:block;color:#d4a9ff;font-size:16px}
+.attribute small{font-size:9px;color:#aaa1bf}
+button,.upload-label{
+  border:0;border-radius:9px;background:var(--purple);color:#160e24;
+  padding:13px 17px;font-weight:900;font-family:'Nunito';font-size:14px;
+  cursor:pointer;display:inline-block;text-align:center;
+}
+button:active,.upload-label:active{transform:scale(.97)}
+.secondary{background:#302744;color:#eee3ff;border:1px solid #594777}
+.upload-box{
+  background:var(--panel);border:2px dashed #675184;border-radius:14px;
+  padding:20px;text-align:center;
+}
+.upload-box p{color:var(--muted);font-size:13px}
+input,select{
+  width:100%;padding:13px;margin:8px 0;background:#11111e;
+  color:white;border:1px solid #51466d;border-radius:8px;
+  font:inherit;
+}
+#photoInput{display:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.collection{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini-card{
+  background:var(--panel);border:1px solid #443858;border-radius:12px;
+  padding:10px;text-align:center;
+}
+.mini-card img{width:100%;height:110px;object-fit:contain}
+.mini-card b{display:block;font-size:13px;margin:7px 0}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:25px}
+footer{text-align:center;color:#716b85;font-size:11px;padding:30px}
+@media(min-width:600px){
+  h1{font-size:32px}
+  .collection{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PIXEL <span>LOOT</span></div>
+  <div class="level">LVL 1 · NOVICE</div>
+</header>
+
+<main>
+  <section class="welcome">
+    <div class="pixel">WELCOME TO YOUR WORLD</div>
+    <h1>Собирай реальность!</h1>
+    <p>Превращай обычные вещи вокруг себя в уникальные коллекционные карточки.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><strong id="count">0</strong><small>КАРТОЧЕК</small></div>
+    <div class="stat"><strong>1</strong><small>УРОВЕНЬ</small></div>
+    <div class="stat"><strong id="xp">0</strong><small>ОПЫТ</small></div>
+  </section>
+
+  <div class="section-title">✦ СОЗДАТЬ КАРТОЧКУ</div>
+  <section class="upload-box">
+    <div class="pixel">NEW ITEM DETECTED</div>
+    <p>Выбери фотографию любого предмета из своей жизни.</p>
+    <label class="upload-label" for="photoInput">＋ ВЫБРАТЬ ФОТО</label>
+    <input id="photoInput" type="file" accept="image/*">
+    <div id="preview" style="margin-top:12px"></div>
+    <input id="itemName" maxlength="30" placeholder="Название предмета">
+    <select id="category">
+      <option value="Еда">🍕 Еда</option>
+      <option value="Напитки">🥤 Напитки</option>
+      <option value="Техника">💻 Техника</option>
+      <option value="Одежда">👕 Одежда</option>
+      <option value="Транспорт">🚗 Транспорт</option>
+      <option value="Игрушки">🧸 Игрушки</option>
+      <option value="Другое">✨ Другое</option>
+    </select>
+    <button onclick="createCard()">СОЗДАТЬ КАРТОЧКУ</button>
+    <p>Каждый предмет может стать частью твоей коллекции!</p>
+  </section>
+
+  <div class="section-title">✦ ПРИМЕР КАРТОЧКИ</div>
+  <section class="card">
+    <div class="card-top"><span>PIXEL LOOT</span><span class="rarity">★ LEGENDARY</span></div>
+    <div class="art"><div class="placeholder">⚔️</div></div>
+    <h3>Меч пиксельного героя</h3>
+    <p>Редкий артефакт из неизвестного мира.</p>
+    <div class="attributes">
+      <div class="attribute"><b>87</b><small>АТАКА</small></div>
+      <div class="attribute"><b>65</b><small>ЗАЩИТА</small></div>
+      <div class="attribute"><b>92</b><small>ПРОЧНОСТЬ</small></div>
+    </div>
+  </section>
+
+  <div class="section-title">✦ МОЯ КОЛЛЕКЦИЯ</div>
+  <section class="collection" id="collection">
+    <div class="empty">Пока здесь пусто.<br>Создай свою первую карточку!</div>
+  </section>
+</main>
+
+<footer>PIXEL LOOT · COLLECT ANYTHING, ANYWHERE</footer>
+
+<script>
+let selectedImage = '';
+
+const input = document.getElementById('photoInput');
+input.addEventListener('change', function(){
+  const file = this.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    alert('Выбери изображение!');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    selectedImage = e.target.result;
+    document.getElementById('preview').innerHTML =
+      '<img src="'+selectedImage+'" style="max-width:100%;max-height:180px;object-fit:contain;border-radius:10px">';
+  };
+  reader.readAsDataURL(file);
+});
+
+let cards = [];
+try { cards = JSON.parse(localStorage.getItem('pixelLootCards') || '[]'); }
+catch(e) { cards = []; }
+
+function createCard(){
+  const name = document.getElementById('itemName').value.trim();
+  const category = document.getElementById('category').value;
+
+  if(!selectedImage){
+    alert('Сначала выбери фотографию предмета!');
+    return;
+  }
+  if(!name){
+    alert('Введи название предмета!');
+    return;
+  }
+
+  const rarities = [
+    {name:'ОБЫЧНАЯ',chance:65},
+    {name:'НЕОБЫЧНАЯ',chance:25},
+    {name:'РЕДКАЯ',chance:8},
+    {name:'ЭПИЧЕСКАЯ',chance:1.8},
+    {name:'ЛЕГЕНДАРНАЯ',chance:0.2}
+  ];
+  let roll = Math.random()*100;
+  let rarity = rarities[0].name;
+  for(const r of rarities){
+    roll -= r.chance;
+    if(roll < 0){rarity=r.name;break;}
+  }
+
+  const card = {
+    name,category,image:selectedImage,rarity,
+    attack:Math.floor(Math.random()*91)+10,
+    defense:Math.floor(Math.random()*91)+10,
+    durability:Math.floor(Math.random()*91)+10
+  };
+
+  cards.push(card);
+  try{
+    localStorage.setItem('pixelLootCards',JSON.stringify(cards));
+  }catch(e){
+    alert('Не удалось сохранить фото. Попробуй изображение меньшего размера.');
+    cards.pop();
+    return;
+  }
+
+  selectedImage='';
+  document.getElementById('preview').innerHTML='';
+  document.getElementById('itemName').value='';
+  input.value='';
+  renderCards();
+  alert('Новая карточка добавлена в коллекцию!');
+}
+
+function renderCards(){
+  document.getElementById('count').textContent=cards.length;
+  document.getElementById('xp').textContent=cards.length*25;
+  const collection=document.getElementById('collection');
+
+  if(!cards.length){
+    collection.innerHTML='<div class="empty">Пока здесь пусто.<br>Создай свою первую карточку!</div>';
+    return;
+  }
+
+  collection.innerHTML=cards.map(card=>`
+    <div class="mini-card">
+      <img src="${card.image}" alt="">
+      <b>${escapeText(card.name)}</b>
+      <small>${escapeText(card.category)} · ${escapeText(card.rarity)}</small>
+    </div>
+  `).join('');
+}
+
+function escapeText(value){
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+renderCards();
+</script>
+</body>
+</html>
